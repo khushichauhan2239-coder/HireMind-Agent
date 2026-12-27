@@ -67,6 +67,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+@app.get("/cors-test")
+def cors_test():
+    return {"message": "CORS is working"}
 
 
 # =========================================================
