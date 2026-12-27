@@ -55,21 +55,6 @@ def health_ready():
 
 
 
-# ---------- CORS ----------
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[
-        "http://localhost:3000",
-        "http://127.0.0.1:3000",
-        "https://hiremind-ai-ten.vercel.app",
-    ],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-@app.get("/cors-test")
-def cors_test():
-    return {"message": "CORS is working"}
 
 
 # =========================================================
@@ -164,8 +149,8 @@ def verify_password(password: str, encoded: str) -> bool:
 def session_cookie_options():
     return {
         "httponly": True,
-        "secure": os.getenv("SESSION_COOKIE_SECURE", "false").lower() == "true",
-        "samesite": os.getenv("SESSION_COOKIE_SAMESITE", "lax"),
+        "secure": os.getenv("SESSION_COOKIE_SECURE", "true").lower() == "true",
+        "samesite": os.getenv("SESSION_COOKIE_SAMESITE", "none"),
         "max_age": SESSION_DAYS * 24 * 60 * 60,
         "path": "/",
     }
@@ -1558,3 +1543,22 @@ def root():
     return {
         "message": "HireMind AI backend is running"
     }
+
+
+# ---------- CORS (keep this AFTER the custom HTTP middleware) ----------
+@app.get("/cors-test")
+def cors_test():
+    return {"message": "CORS is working"}
+
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+        "https://hiremind-ai-ten.vercel.app",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
