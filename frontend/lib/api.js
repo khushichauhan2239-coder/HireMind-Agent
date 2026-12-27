@@ -5,6 +5,7 @@ export function apiUrl(path) {
   return `${API_BASE}${path.startsWith("/") ? "" : "/"}${path}`;
 }
 
+
 export function apiFetch(path, options = {}) {
   return fetch(apiUrl(path), {
     ...options,
@@ -14,6 +15,7 @@ export function apiFetch(path, options = {}) {
     },
   });
 }
+
 
 export async function apiJson(path, options = {}) {
   const response = await apiFetch(path, options);
