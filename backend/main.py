@@ -178,7 +178,7 @@ async def authenticate_requests(request: Request, call_next):
     public_paths = {
         "/", "/login", "/register", "/candidate/register",
         "/health/live", "/health/ready", "/openapi.json",
-        "/docs", "/docs/oauth2-redirect", "/redoc",
+        "/docs", "/docs/oauth2-redirect", "/redoc","/cors-test",,
     }
     if method == "OPTIONS" or path in public_paths or (path == "/jobs" and method == "GET"):
         return await call_next(request)
