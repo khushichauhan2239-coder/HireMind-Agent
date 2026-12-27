@@ -54,19 +54,19 @@ def health_ready():
 
 
 
+
 # ---------- CORS ----------
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:3000",
         "http://127.0.0.1:3000",
-        "https://hiremind-jeq5o3wxf-khushi-1836.vercel.app",
+        "https://hiremind-ai-ten.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
 
 
 # =========================================================
