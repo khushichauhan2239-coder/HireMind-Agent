@@ -63,9 +63,10 @@ app.add_middleware(
         "http://127.0.0.1:3000",
         "https://hiremind-ai-ten.vercel.app",
     ],
-allow_credentials=True,
-allow_methods=["*"],
-allow_headers=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 # =========================================================
