@@ -2,7 +2,6 @@ import { apiFetch } from "../lib/api";
 import { useEffect, useMemo, useState } from "react";
 import AdminLayout from "../components/AdminLayout";
 
-const API = "http://localhost:8000";
 
 export default function FAQ() {
   const [faqs, setFaqs] = useState([]);
@@ -31,7 +30,7 @@ export default function FAQ() {
       setLoading(true);
       setError("");
 
-      const res = await apiFetch(`${API}/admin/faq`);
+      const res = await apiFetch(`/admin/faq`);
 
       if (!res.ok) {
         throw new Error(`HTTP ${res.status}`);
@@ -170,8 +169,8 @@ export default function FAQ() {
       setSaving(true);
 
       const url = editing
-        ? `${API}/admin/faq/${editing.id}`
-        : `${API}/admin/faq`;
+        ? `/admin/faq/${editing.id}`
+        : `/admin/faq`;
 
       const method = editing ? "PUT" : "POST";
 
@@ -211,7 +210,7 @@ export default function FAQ() {
 
     try {
       const res = await apiFetch(
-        `${API}/admin/faq/${id}`,
+        `/admin/faq/${id}`,
         {
           method: "DELETE",
         }

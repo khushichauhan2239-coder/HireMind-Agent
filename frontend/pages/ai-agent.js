@@ -1,8 +1,8 @@
 import { apiFetch } from "../lib/api";
 import React, { useEffect, useMemo, useState } from "react";
 import AdminLayout from "../components/AdminLayout";
+import AgentWorkbench from "../components/AgentWorkbench";
 
-const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
 function scoreTone(score) {
   if (score >= 70) return "bg-emerald-50 text-emerald-700";
@@ -20,7 +20,7 @@ function AIJobAnalysis({ job }) {
     setBusy(true);
     setError("");
     try {
-      const response = await apiFetch(`${API}/agent/job-analysis/${job.id}`, {
+      const response = await apiFetch(`/agent/job-analysis/${job.id}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ confirm_role_data_sharing: consent }),
@@ -85,13 +85,13 @@ export default function AIAgent() {
   const [filter, setFilter] = useState("all");
 
   useEffect(() => {
-    apiFetch(`${API}/health/ready`).then(async (health) => {
+    apiFetch(`/health/ready`).then(async (health) => {
       if (!health.ok) {
         const healthData = await health.json().catch(() => ({}));
         setStatus("degraded");
         throw new Error(healthData.hint || "Backend is running, but the database is not ready. Check its password and schema.");
       }
-      const response = await apiFetch(`${API}/jobs`);
+      const response = await apiFetch(`/jobs`);
       if (!response.ok) throw new Error("Could not load jobs.");
       const data = await response.json();
       setJobs(data);
@@ -105,7 +105,7 @@ export default function AIAgent() {
     if (!jobId) return;
     setBusy(true); setError(""); setSelected(null); setQuestions([]);
     try {
-      const response = await apiFetch(`${API}/agent/shortlist/${jobId}`);
+      const response = await apiFetch(`/agent/shortlist/${jobId}`);
       const data = await response.json();
       if (!response.ok) throw new Error(data.detail || "Analysis failed.");
       setAnalysis(data);
@@ -118,7 +118,7 @@ export default function AIAgent() {
     setKitBusy(true);
     setKitError("");
     try {
-      const response = await apiFetch(`${API}/agent/interview-kit`, {
+      const response = await apiFetch(`/agent/interview-kit`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ job_id: Number(jobId), candidate_id: selected.id }),
@@ -165,6 +165,8 @@ export default function AIAgent() {
             <button onClick={runAnalysis} disabled={!jobId || busy} className="rounded-lg bg-[#111315] px-5 py-2.5 text-sm text-white disabled:opacity-50">{busy ? "Analyzing…" : analysis ? "Refresh analysis" : "Analyze candidates"}</button>
           </div>
         </div>
+
+        <AgentWorkbench jobs={jobs} />
 
         {error && <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">{error} {status === "offline" && "Start the FastAPI backend, then refresh this page."}</div>}
 

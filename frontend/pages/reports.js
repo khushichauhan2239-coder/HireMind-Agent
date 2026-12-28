@@ -2,7 +2,6 @@ import { apiFetch } from "../lib/api";
 import { useEffect, useMemo, useState } from "react";
 import AdminLayout from "../components/AdminLayout";
 
-const API = "http://localhost:8000";
 
 export default function Reports() {
   const [reports, setReports] = useState([]);
@@ -21,7 +20,7 @@ export default function Reports() {
       setLoading(true);
       setError("");
 
-      const res = await apiFetch(`${API}/admin/reports`);
+      const res = await apiFetch(`/admin/reports`);
 
       if (!res.ok) {
         throw new Error(`HTTP ${res.status}`);

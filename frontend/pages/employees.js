@@ -2,7 +2,6 @@ import { apiFetch } from "../lib/api";
 import { useEffect, useMemo, useState } from "react";
 import AdminLayout from "../components/AdminLayout";
 
-const API = "http://localhost:8000";
 
 export default function Employees() {
   const [employees, setEmployees] = useState([]);
@@ -21,7 +20,7 @@ export default function Employees() {
       setLoading(true);
       setError("");
 
-      const res = await apiFetch(`${API}/admin/employees`);
+      const res = await apiFetch(`/admin/employees`);
 
       if (!res.ok) {
         throw new Error(`HTTP ${res.status}`);

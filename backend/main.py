@@ -17,6 +17,10 @@ import json
 
 from database import fetch_all, fetch_one, execute
 from pdf_utils import extract_text_from_pdf, calculate_match_percentage, find_skill_position
+from agents.contracts import AgentRunRequest, AgentRunResponse
+from agents.policy import Actor, AgentAccessError, AgentInputError
+from agents.runtime import execute_agent
+from agents.tools import get_authorized_job
 
 
 app = FastAPI(title="HireMind AI")
@@ -40,6 +44,7 @@ def health_ready():
         fetch_one("SELECT id, application_id, actor_user_id, from_status, to_status, note FROM application_events LIMIT 0")
         fetch_one("SELECT id, application_id, scheduled_at, interview_type, meeting_link, notes, status FROM interviews LIMIT 0")
         fetch_one("SELECT id, user_id, name, email, contact_no, company_name, designation, created_at, status FROM hr_recruiters LIMIT 0")
+        fetch_one("SELECT run_id, actor_user_id, actor_role, task, tools, outcome, duration_ms, created_at FROM agent_run_audits LIMIT 0")
         return {"status": "ready", "database": "connected"}
     except Exception:
         return JSONResponse(
@@ -53,6 +58,29 @@ def health_ready():
 
 
 
+
+<<<<<<< HEAD
+
+=======
+# ---------- CORS ----------
+
+allowed_origins = {
+    origin.strip()
+    for origin in os.getenv(
+        "CORS_ALLOWED_ORIGINS",
+        "http://localhost:3000,http://127.0.0.1:3000",
+    ).split(",")
+    if origin.strip()
+}
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=sorted(allowed_origins),
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+>>>>>>> 15b86fe (Updated website code)
 
 
 
@@ -150,7 +178,11 @@ def session_cookie_options():
     return {
         "httponly": True,
         "secure": os.getenv("SESSION_COOKIE_SECURE", "true").lower() == "true",
+<<<<<<< HEAD
         "samesite": os.getenv("SESSION_COOKIE_SAMESITE", "none"),
+=======
+        "samesite": os.getenv("SESSION_COOKIE_SAMESITE", "lax"),
+>>>>>>> 15b86fe (Updated website code)
         "max_age": SESSION_DAYS * 24 * 60 * 60,
         "path": "/",
     }
@@ -216,6 +248,9 @@ async def authenticate_requests(request: Request, call_next):
         requested_user_id = path.rsplit("/", 1)[-1]
         if role != "candidate" or str(user["id"]) != requested_user_id:
             return JSONResponse(status_code=403, content={"detail": "You can only view your own interviews."})
+    elif path == "/candidate/profile":
+        if role != "candidate":
+            return JSONResponse(status_code=403, content={"detail": "Candidate access is required."})
     elif path.startswith("/candidates/") and path.endswith("/upload_resume"):
         if role == "candidate":
             candidate_id = path.strip("/").split("/")[1]
@@ -859,18 +894,39 @@ def match_candidate_to_job(
 
 
 # =========================================================
-# RECRUITER AGENT
+# AUDITABLE RECRUITER AGENT
+# =========================================================
+
+@app.post("/agent/run", response_model=AgentRunResponse)
+def run_recruiter_agent(data: AgentRunRequest, request: Request):
+    """Run one bounded, read-only recruiter task and record its audit event."""
+    try:
+        return execute_agent(data, request.state.user)
+    except AgentAccessError as exc:
+        raise HTTPException(status_code=403, detail=str(exc))
+    except AgentInputError as exc:
+        detail = str(exc)
+        status_code = 404 if detail in {"Job not found.", "Candidate has not applied to this role."} else 403 if "outside your recruiter workspace" in detail else 400
+        raise HTTPException(status_code=status_code, detail=detail)
+
+
+def require_agent_job_access(job_id: int, user: dict) -> dict:
+    actor = Actor(user_id=int(user["id"]), role=user["role"])
+    try:
+        return get_authorized_job(job_id, actor)
+    except AgentInputError as exc:
+        status_code = 404 if str(exc) == "Job not found." else 403
+        raise HTTPException(status_code=status_code, detail=str(exc))
+
+
+# =========================================================
+# RECRUITER AGENT (legacy endpoints)
 # =========================================================
 
 @app.get("/agent/shortlist/{job_id}")
-def agent_shortlist(job_id: int):
+def agent_shortlist(job_id: int, request: Request):
     """Build an explainable, evidence-based shortlist for a job."""
-    job = fetch_one(
-        "SELECT id, title, skills, description, experience_required FROM jobs WHERE id = %s",
-        (job_id,),
-    )
-    if not job:
-        raise HTTPException(status_code=404, detail="Job not found")
+    job = require_agent_job_access(job_id, request.state.user)
 
     candidates = fetch_all(
         """
@@ -932,17 +988,18 @@ def agent_shortlist(job_id: int):
 
 
 @app.post("/agent/interview-kit")
-def create_interview_kit(data: InterviewKitRequest):
+def create_interview_kit(data: InterviewKitRequest, request: Request):
     """Create a structured, job-related interview guide for human interviewers."""
-    job = fetch_one(
-        "SELECT id, title, skills, description FROM jobs WHERE id = %s",
-        (data.job_id,),
-    )
-    if not job:
-        raise HTTPException(status_code=404, detail="Job not found")
+    job = require_agent_job_access(data.job_id, request.state.user)
 
     candidate = None
     if data.candidate_id is not None:
+        application = fetch_one(
+            "SELECT id FROM applications WHERE candidate_id = %s AND job_id = %s",
+            (data.candidate_id, data.job_id),
+        )
+        if not application:
+            raise HTTPException(status_code=404, detail="Candidate application not found for this role")
         candidate = fetch_one(
             "SELECT id, name, resume_text FROM candidates WHERE id = %s",
             (data.candidate_id,),
@@ -996,7 +1053,7 @@ def create_interview_kit(data: InterviewKitRequest):
 
 
 @app.post("/agent/job-analysis/{job_id}")
-def analyze_job_with_ai(job_id: int, consent: JobAnalysisConsent):
+def analyze_job_with_ai(job_id: int, consent: JobAnalysisConsent, request: Request):
     """Analyze job requirements with OpenAI after explicit recruiter opt-in.
 
     This request sends only the selected job's title, listed skills and
@@ -1008,19 +1065,14 @@ def analyze_job_with_ai(job_id: int, consent: JobAnalysisConsent):
             detail="Confirm that this job's title, skills and description may be sent to OpenAI for analysis.",
         )
 
+    job = require_agent_job_access(job_id, request.state.user)
+
     api_key = os.getenv("OPENAI_API_KEY")
     if not api_key:
         raise HTTPException(
             status_code=503,
             detail="OpenAI is not configured. Add OPENAI_API_KEY to backend/.env, then restart the API.",
         )
-
-    job = fetch_one(
-        "SELECT id, title, skills, description FROM jobs WHERE id = %s",
-        (job_id,),
-    )
-    if not job:
-        raise HTTPException(status_code=404, detail="Job not found")
 
     try:
         from openai import OpenAI

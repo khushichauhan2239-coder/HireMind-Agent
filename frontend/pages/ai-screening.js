@@ -2,7 +2,6 @@ import { apiFetch } from "../lib/api";
 import { useEffect, useMemo, useState } from "react";
 import AdminLayout from "../components/AdminLayout";
 
-const API = "http://localhost:8000";
 
 export default function AIScreening() {
   const [applications, setApplications] = useState([]);
@@ -21,7 +20,7 @@ export default function AIScreening() {
       setLoading(true);
       setError("");
 
-      const res = await apiFetch(`${API}/admin/ai-screening`);
+      const res = await apiFetch(`/admin/ai-screening`);
 
       if (!res.ok) {
         throw new Error(`HTTP ${res.status}`);

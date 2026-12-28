@@ -1,0 +1,1 @@
+Evidence references E01-E19 in the report point to live browser or API observations. Browser screenshots were visible during execution but the available browser control surface did not expose a file-export path into this report folder. No screenshot files are represented as captured.

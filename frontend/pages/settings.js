@@ -2,7 +2,6 @@ import { apiFetch } from "../lib/api";
 import { useEffect, useState } from "react";
 import AdminLayout from "../components/AdminLayout";
 
-const API = "http://localhost:8000";
 
 export default function Settings() {
   const [settings, setSettings] = useState({
@@ -28,7 +27,7 @@ export default function Settings() {
     try {
       setChecking(true);
 
-      const response = await apiFetch(`${API}/docs`, {
+      const response = await apiFetch(`/docs`, {
         method: "GET",
       });
 

@@ -2,7 +2,6 @@ import { apiFetch } from "../lib/api";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/router";
 
-const API_URL = "http://localhost:8000";
 
 const navItems = [
   ["Dashboard", "/dashboard"],
@@ -45,7 +44,7 @@ export default function Candidates() {
     setError("");
 
     try {
-      const response = await apiFetch(`${API_URL}/admin/candidates`);
+      const response = await apiFetch(`/admin/candidates`);
       const data = await response.json();
 
       if (!response.ok) {
@@ -78,7 +77,7 @@ export default function Candidates() {
 
     try {
       const response = await apiFetch(
-        `${API_URL}/admin/candidates/${candidate.id}/status?status=${newStatus}`,
+        `/admin/candidates/${candidate.id}/status?status=${newStatus}`,
         {
           method: "PUT",
         }
