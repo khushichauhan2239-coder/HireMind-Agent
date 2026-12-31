@@ -1,11 +1,221 @@
-import Head from "next/head";import Link from "next/link";
-const sections=["Home","Product","Agents","Method","Principles"];
-const agentCards=[["01 / CANDIDATE","A clearer path to your next role.","Explore opportunities, build a stronger profile and follow every application milestone.","/register","Candidate portal"],["02 / RECRUITER","Make every review more considered.","Surface resume evidence, structure interviews and keep the hiring pipeline moving.","/login","Recruiter workspace"],["03 / EMPLOYEE","A people workspace is on the horizon.","Employee services are planned. This preview does not process leave, payroll or company records.","#agents","Planned preview"]];
-function Figure(){return <svg viewBox="0 0 620 610" role="img" aria-label="Iridescent human silhouette representing people at the center of hiring" className="hm-float w-full"><defs><linearGradient id="skin" x1=".15" y1="0" x2=".86" y2="1"><stop stopColor="#f0e5ff"/><stop offset=".2" stopColor="#9d8bff"/><stop offset=".43" stopColor="#1aa5ff"/><stop offset=".64" stopColor="#101746"/><stop offset=".82" stopColor="#a952ff"/><stop offset="1" stopColor="#15152f"/></linearGradient><linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#d4bdff"/><stop offset=".45" stopColor="#34d9ff"/><stop offset="1" stopColor="#713aff"/></linearGradient><filter id="fglow"><feGaussianBlur stdDeviation="13"/></filter><radialGradient id="back"><stop stopColor="#1c54dd" stopOpacity=".42"/><stop offset="1" stopColor="#071124" stopOpacity="0"/></radialGradient></defs><ellipse cx="330" cy="300" rx="260" ry="250" fill="url(#back)"/><ellipse cx="335" cy="320" rx="146" ry="210" fill="#168eff" opacity=".18" filter="url(#fglow)"/><path fill="url(#skin)" stroke="url(#edge)" strokeWidth="2" d="M322 62c-68 0-121 51-121 124v72c0 46 21 87 53 111l-4 52c-71 20-124 51-159 100-26 37-34 78-34 114h503c0-37-10-77-34-113-35-50-88-81-160-101l-4-52c32-24 53-65 53-111v-72c0-73-53-124-121-124z"/><path d="M238 191c29-26 74-39 118-36m-104 62c27-18 57-24 86-21m-52 254c31 9 68 9 99 0m-171 82c46-44 101-63 169-57" fill="none" stroke="#a6f1ff" strokeOpacity=".4" strokeWidth="2"/><path d="M248 223c18-9 39-9 58 0m43 0c18-9 39-9 58 0" fill="none" stroke="#e9e6ff" strokeWidth="7" strokeLinecap="round"/><path d="M300 268c17 8 36 8 53 0m-68 67c25 18 58 18 83 0" fill="none" stroke="#ffceff" strokeOpacity=".78" strokeWidth="3" strokeLinecap="round"/><g fill="none" stroke="url(#edge)" opacity=".8"><path d="M150 534c80-59 227-67 358 1M135 558c110-39 239-35 350 6M226 123c24-29 61-45 99-43"/><circle cx="174" cy="154" r="4"/><circle cx="461" cy="180" r="3"/><circle cx="451" cy="418" r="4"/></g></svg>}
-function Orbit(){return <div className="relative mx-auto aspect-square w-[min(92vw,590px)]"><div className="absolute inset-[10%] rounded-full border border-[#675cff]/25"/><div className="absolute inset-[20%] rounded-full border border-dashed border-[#32caff]/20"/><div className="absolute inset-[30%] rounded-full bg-[#2852ff]/15 blur-3xl hm-pulse"/><div className="absolute inset-0 flex items-center justify-center"><Figure/></div><div className="absolute left-0 top-[24%] rounded border border-[#3977ff]/30 bg-[#070b17]/85 p-3 backdrop-blur"><span className="text-[8px] uppercase tracking-[.18em] text-slate-500">Candidate signal</span><p className="mt-1 text-[10px] font-semibold text-[#c5baff]">Evidence ready for review</p></div><div className="absolute bottom-[22%] right-0 rounded border border-[#3977ff]/30 bg-[#070b17]/85 p-3 backdrop-blur"><span className="text-[8px] uppercase tracking-[.18em] text-slate-500">Hiring stage</span><p className="mt-1 text-[10px] font-semibold text-cyan-200">Interview scheduled</p></div></div>}
-export default function Home(){return <><Head><title>HireMind AI — Where human potential meets intelligent hiring</title><meta name="description" content="An evidence-aware hiring workspace for candidates and recruiters."/></Head><main className="hm-site min-h-screen overflow-hidden bg-[#03040a] text-[#f4f2ff]"><div className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_at_50%_15%,rgba(69,51,151,.22),transparent_45%),linear-gradient(180deg,#09091a_0%,#03040a_35%,#03040a_100%)]"/><header className="relative z-20 mx-auto flex max-w-[1440px] items-center justify-between px-5 py-5 md:px-10"><Link href="/" className="flex items-center gap-2.5"><span className="text-lg leading-none text-[#d1ccff]">▥</span><span className="text-[10px] font-bold tracking-[.15em] text-white">HIREMIND</span></Link><nav className="hidden items-center gap-6 md:flex">{sections.map((s,i)=><a key={s} href={`#${["home","product","agents","method","principles"][i]}`} className="text-[8px] font-medium uppercase tracking-[.12em] text-slate-500 hover:text-white">{s}</a>)}</nav><div className="flex items-center gap-2"><Link href="/login" className="border border-white/10 px-3 py-2 text-[8px] font-semibold uppercase tracking-wider text-slate-300 hover:border-white/30">Log in</Link><Link href="/register" className="bg-[#6657f5] px-3.5 py-2 text-[8px] font-bold uppercase tracking-wider text-white shadow-[0_0_24px_#5947ff66] hover:bg-[#8175ff]">Get started</Link></div></header>
-<section id="home" className="relative z-10 mx-auto grid min-h-[690px] max-w-[1440px] items-center gap-2 px-5 pb-12 pt-6 md:px-10 lg:grid-cols-[.85fr_1.15fr]"><div className="hm-grid pointer-events-none absolute inset-x-0 top-0 h-full opacity-40"/><div className="relative z-10 max-w-[520px]"><p className="hm-enter text-[8px] uppercase tracking-[.24em] text-[#8d85ff]">01 / HIREMIND INTELLIGENCE</p><h1 className="hm-enter hm-enter-delay-1 mt-5 font-[Arial_Narrow,Impact,sans-serif] text-5xl font-black uppercase leading-[.9] tracking-[-.035em] sm:text-6xl xl:text-[76px]">Great teams<br/>are built with<br/><span className="text-[#8578ff]">intention.</span></h1><p className="hm-enter hm-enter-delay-2 mt-5 max-w-[330px] font-mono text-[10px] leading-5 text-slate-500">A thoughtful hiring workspace. Find talent, surface role-related evidence and move forward with people in control.</p><div className="mt-6 flex items-center gap-2"><Link href="/register" className="border border-[#675cff]/70 bg-[#5b50e9] px-4 py-2.5 text-[8px] font-bold uppercase tracking-wider text-white shadow-[0_0_20px_#5144ff55] hover:bg-[#756bff]">Explore HireMind</Link><a href="#method" className="border border-white/15 px-4 py-2.5 text-[8px] font-semibold uppercase tracking-wider text-slate-300 hover:border-[#8e81ff]">How it works</a></div><div className="mt-8 flex items-center gap-2 text-[8px] uppercase tracking-wider text-slate-600"><span className="h-px w-8 bg-[#635bdb]"/>Human review at every decision</div></div><div className="relative"><Orbit/><div className="absolute right-0 top-[9%] hidden w-28 border border-white/10 bg-[#080a12]/85 p-3 backdrop-blur sm:block"><p className="text-[7px] uppercase tracking-widest text-slate-600">Role activity</p><p className="mt-2 text-[10px] font-semibold">Review queue</p><p className="mt-1 text-[8px] text-slate-500">Live data appears in your workspace</p><div className="mt-3 h-px bg-gradient-to-r from-[#4a38ff] to-transparent"/></div><div className="absolute bottom-[12%] left-[4%] hidden border border-white/10 bg-[#080a12]/85 p-3 backdrop-blur sm:block"><p className="text-[7px] uppercase tracking-widest text-slate-600">Signal source</p><p className="mt-1 text-[9px] text-[#bdb4ff]">Resume skill evidence</p><p className="mt-1 text-[7px] text-slate-600">Illustrative UI preview</p></div></div><div className="absolute bottom-4 left-5 right-5 flex items-center justify-between border-t border-white/[.08] pt-3 text-[7px] uppercase tracking-[.18em] text-slate-600 md:left-10 md:right-10"><span>PEOPLE FIRST</span><span>RECRUITMENT / WORKFORCE</span><span>SCROLL TO EXPLORE ↓</span></div></section>
-<section id="product" className="relative z-10 mx-auto max-w-[1440px] px-5 py-10 md:px-10 md:py-16"><div className="grid gap-4 border border-white/[.08] bg-[#06070e] p-4 md:grid-cols-[.75fr_1.25fr] md:p-6"><div className="flex min-h-[230px] flex-col justify-between border border-white/[.06] bg-[#080a12] p-5"><div><p className="text-[8px] uppercase tracking-[.2em] text-[#8f83ff]">02 / Product</p><h2 className="mt-4 max-w-sm font-[Arial_Narrow,Impact,sans-serif] text-3xl font-black uppercase leading-[.98]">One clear view of the hiring journey.</h2></div><p className="max-w-sm font-mono text-[9px] leading-5 text-slate-500">Applications, evidence, interviews and decisions connected in one practical workspace.</p></div><div className="grid gap-2 sm:grid-cols-3">{[["01","Role criteria","Skills and expectations, visible up front."],["02","Candidate evidence","Resume excerpts support each skill signal."],["03","Interview plan","Consistent questions and a human-owned scorecard."]].map(([n,t,d])=><article key={n} className="flex flex-col justify-between border border-white/[.06] bg-[linear-gradient(145deg,#0b1020,#05060a)] p-4"><span className="text-[8px] text-cyan-300">/ {n}</span><div><h3 className="text-xs font-semibold uppercase tracking-wide">{t}</h3><p className="mt-2 font-mono text-[8px] leading-4 text-slate-500">{d}</p></div><div className="mt-5 h-12 border-b border-[#574bff]/40 bg-[linear-gradient(160deg,transparent_45%,rgba(52,132,255,.16)_46%,transparent_48%)]"/></article>)}</div></div></section>
-<section id="agents" className="relative z-10 mx-auto max-w-[1440px] px-5 py-12 md:px-10 md:py-20"><div className="mb-8 flex items-end justify-between gap-5"><div><p className="text-[8px] uppercase tracking-[.2em] text-[#8f83ff]">03 / Agent experiences</p><h2 className="mt-3 max-w-2xl font-[Arial_Narrow,Impact,sans-serif] text-3xl font-black uppercase leading-none sm:text-5xl">Designed for every side of work.</h2></div><span className="hidden text-[8px] uppercase tracking-widest text-slate-600 sm:block">Select a workspace ↘</span></div><div className="grid gap-3 md:grid-cols-3">{agentCards.map(([tag,title,description,href,cta],i)=><article key={tag} className="group relative min-h-[240px] overflow-hidden border border-white/[.08] bg-[#07080f] p-5 transition hover:border-[#655cff]/60"><div className="pointer-events-none absolute -right-12 -top-16 h-44 w-44 rounded-full bg-[#5749ff]/10 blur-3xl transition group-hover:bg-[#5749ff]/25"/><p className="relative text-[8px] tracking-[.15em] text-cyan-300">{tag}</p><h3 className="relative mt-7 max-w-[220px] font-[Arial_Narrow,Impact,sans-serif] text-2xl font-bold uppercase leading-[1.02]">{title}</h3><p className="relative mt-3 max-w-[270px] font-mono text-[9px] leading-5 text-slate-500">{description}</p><Link href={href} className="relative mt-5 inline-flex border-b border-[#776cff] pb-1 text-[8px] font-bold uppercase tracking-wider text-[#c4bdff]">{cta} →</Link><span className="absolute bottom-4 right-5 font-[Arial_Narrow,Impact,sans-serif] text-6xl font-black text-white/[.035]">0{i+1}</span></article>)}</div></section>
-<section id="method" className="relative z-10 border-y border-white/[.08] bg-[#05060c] px-5 py-14 md:px-10 md:py-20"><div className="mx-auto grid max-w-[1440px] gap-10 lg:grid-cols-[.7fr_1.3fr]"><div><p className="text-[8px] uppercase tracking-[.2em] text-[#8f83ff]">04 / Method</p><h2 className="mt-4 font-[Arial_Narrow,Impact,sans-serif] text-4xl font-black uppercase leading-[.95]">Signal is not a decision.</h2><p className="mt-4 max-w-sm font-mono text-[9px] leading-5 text-slate-500">The agent organizes job-related evidence. Recruiters review context and make every hiring decision.</p><Link href="/ai-agent" className="mt-6 inline-block border border-white/15 px-4 py-2.5 text-[8px] font-bold uppercase tracking-wider hover:border-[#8175ff]">Open recruiter agent ↗</Link></div><div className="grid grid-cols-4 items-center gap-2">{[["01","Role"],["02","Evidence"],["03","Interview"],["04","Human decision"]].map(([n,t],i)=><div key={n} className="relative border-t border-[#6256ff]/70 pt-3"><span className="absolute -top-1 h-2 w-2 rounded-full bg-[#877bff] shadow-[0_0_12px_#7969ff]"/><p className="text-[7px] text-slate-600">{n}</p><p className="mt-2 text-[8px] font-semibold uppercase tracking-wider sm:text-[10px]">{t}</p><p className="mt-1 hidden font-mono text-[7px] leading-4 text-slate-600 sm:block">{["Set criteria","Review excerpts","Meet consistently","Choose responsibly"][i]}</p></div>)}</div></div></section>
-<section id="principles" className="relative z-10 mx-auto max-w-[1440px] px-5 py-14 text-center md:px-10 md:py-20"><p className="text-[8px] uppercase tracking-[.23em] text-slate-600">05 / Operating principle</p><h2 className="mx-auto mt-4 max-w-3xl font-[Arial_Narrow,Impact,sans-serif] text-3xl font-black uppercase leading-tight sm:text-5xl">Technology can surface the signal.<br/><span className="text-[#8277ff]">People shape what comes next.</span></h2><Link href="/register" className="mt-7 inline-block bg-[#6256ef] px-5 py-3 text-[8px] font-bold uppercase tracking-wider shadow-[0_0_25px_#5144ff44] hover:bg-[#8175ff]">Start with HireMind</Link></section><footer className="relative z-10 border-t border-white/[.08] px-5 py-6 md:px-10"><div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-3 sm:flex-row"><span className="text-[9px] font-bold tracking-[.15em]">▥ HIREMIND AI</span><span className="text-[8px] text-slate-600">Where Human Potential Meets Intelligent Hiring.</span><span className="text-[8px] uppercase tracking-wider text-slate-600">© {new Date().getFullYear()} / PEOPLE FIRST</span></div></footer></main></>}
+import Head from "next/head";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import HireMindHeroScene from "../components/HireMindHeroScene";
+
+const navigation = [
+  ["Platform", "#platform"],
+  ["Intelligence", "#intelligence"],
+  ["Workflows", "#workflows"],
+  ["Overview", "#overview"],
+];
+
+const metrics = [
+  { value: 1248, suffix: "+", label: "Candidate profiles", note: "Illustrative demo data" },
+  { value: 32, suffix: "", label: "Active roles", note: "Illustrative demo data" },
+  { value: 486, suffix: "", label: "Applications in view", note: "Illustrative demo data" },
+  { value: 82, suffix: "%", label: "Role skill signal", note: "Example match only" },
+];
+
+const workflow = [
+  { number: "01", title: "Resume parsing", text: "Extract job-related experience and skill evidence from a candidate's resume." },
+  { number: "02", title: "Skill extraction", text: "Normalize role criteria and surface equivalent language for human review." },
+  { number: "03", title: "Evidence matching", text: "Compare role criteria with source excerpts and make gaps visible." },
+  { number: "04", title: "Interview planning", text: "Create a consistent guide so each conversation tests the same competencies." },
+];
+
+const pipeline = [
+  ["Applied", "08", "violet"],
+  ["In review", "05", "blue"],
+  ["Interview", "03", "cyan"],
+  ["Offer", "01", "white"],
+];
+
+function Counter({ value, suffix = "" }) {
+  const node = useRef(null);
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    const element = node.current;
+    if (!element) return undefined;
+    if (!("IntersectionObserver" in window)) {
+      setCount(value);
+      return undefined;
+    }
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let started = false;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || started) return;
+      started = true;
+      observer.disconnect();
+      if (reduced.matches) {
+        setCount(value);
+        return;
+      }
+      const start = performance.now();
+      const tick = (now) => {
+        const progress = Math.min((now - start) / 1150, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        setCount(Math.round(value * eased));
+        if (progress < 1) frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+    }, { threshold: 0.4 });
+    observer.observe(element);
+    return () => { observer.disconnect(); cancelAnimationFrame(frame); };
+  }, [value]);
+  return <span ref={node} aria-label={`${value}${suffix}`}>{count.toLocaleString()}{suffix}</span>;
+}
+
+function useScrollReveal() {
+  useEffect(() => {
+    const items = document.querySelectorAll(".hm-reveal");
+    if (!("IntersectionObserver" in window)) {
+      items.forEach((item) => item.classList.add("is-visible"));
+      return undefined;
+    }
+    document.documentElement.classList.add("hm-js");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    items.forEach((item) => observer.observe(item));
+    return () => {
+      observer.disconnect();
+      document.documentElement.classList.remove("hm-js");
+    };
+  }, []);
+}
+
+function PlatformPreview() {
+  return (
+    <div className="hm-dashboard" aria-label="Illustrative HireMind dashboard preview">
+      <div className="hm-dashboard-top">
+        <div className="hm-dashboard-brand"><span className="hm-brand-mark">H</span><span>HIREMIND <small>RECRUITMENT WORKSPACE</small></span></div>
+        <span className="hm-demo-label">ILLUSTRATIVE PREVIEW</span>
+      </div>
+      <div className="hm-dashboard-heading"><div><p className="hm-eyebrow">MONDAY / PIPELINE OVERVIEW</p><h3>Good morning, team.</h3></div><span className="hm-date-chip">All roles · Demo</span></div>
+      <div className="hm-dashboard-stats">
+        {[["Open roles", "12", "+2 this month"], ["Candidates", "486", "Demo records"], ["Interviews", "08", "This week"]].map(([title, value, note]) => (
+          <article key={title}><p>{title}</p><strong>{value}</strong><span>{note}</span></article>
+        ))}
+      </div>
+      <div className="hm-pipeline">
+        <div className="hm-pipeline-title"><span>APPLICATION PIPELINE</span><span>SAMPLE COUNTS</span></div>
+        {pipeline.map(([label, value, color]) => (
+          <div className="hm-pipeline-row" key={label}><span className={`hm-pipeline-dot ${color}`}/><span>{label}</span><div className="hm-pipeline-track"><i style={{ width: `${Math.max(18, Number(value) * 9)}%` }}/></div><b>{value}</b></div>
+        ))}
+      </div>
+      <p className="hm-dashboard-foot">Preview only. Values are illustrative and are not connected to your live workspace.</p>
+    </div>
+  );
+}
+
+export default function Home() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  useScrollReveal();
+
+  return (
+    <>
+      <Head>
+        <title>HireMind AI | Intelligent recruitment, with people in control</title>
+        <meta name="description" content="Explore an evidence-led hiring workspace for candidates, recruiters and administrators." />
+        <meta name="theme-color" content="#03040b" />
+      </Head>
+      <main className="hm-experience">
+        <header className="hm-nav">
+          <Link href="/" className="hm-logo" aria-label="HireMind home"><span className="hm-logo-glyph">H</span><span>HIREMIND<small>INTELLIGENT RECRUITMENT</small></span></Link>
+          <nav className={menuOpen ? "hm-links is-open" : "hm-links"} aria-label="Main navigation">
+            {navigation.map(([label, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}
+            <Link href="/login" className="hm-mobile-login" onClick={() => setMenuOpen(false)}>Log in</Link>
+          </nav>
+          <div className="hm-nav-actions"><Link href="/login" className="hm-login">Log in</Link><Link href="/register" className="hm-button hm-button-small">Get started <span>↗</span></Link></div>
+          <button className="hm-menu-toggle" type="button" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}><span/><span/></button>
+        </header>
+
+        <section id="home" className="hm-hero">
+          <div className="hm-hero-grid" aria-hidden="true"/><div className="hm-hero-glow" aria-hidden="true"/>
+          <div className="hm-hero-copy">
+            <p className="hm-eyebrow hm-enter"><span className="hm-live-dot"/> HIREMIND INTELLIGENCE / 01</p>
+            <h1 className="hm-title hm-enter hm-delay-one">THE FUTURE OF<br/>INTELLIGENT<br/><em>RECRUITMENT.</em></h1>
+            <p className="hm-hero-description hm-enter hm-delay-two">Discover, evaluate and connect with the right talent through intelligent, evidence-led recruitment.</p>
+            <div className="hm-hero-actions hm-enter hm-delay-two"><Link href="/login" className="hm-button">Explore platform <span>↗</span></Link><a className="hm-text-link" href="#platform">See how it works <span>↓</span></a></div>
+            <div className="hm-human-review hm-enter hm-delay-two"><span className="hm-review-icon">✳</span><span>Human review at every decision</span></div>
+          </div>
+          <div className="hm-hero-art">
+            <div className="hm-orbit hm-orbit-one" aria-hidden="true"/><div className="hm-orbit hm-orbit-two" aria-hidden="true"/>
+            <HireMindHeroScene />
+            <div className="hm-float-card hm-float-left"><span className="hm-card-kicker">CANDIDATE SIGNAL</span><strong>Evidence ready</strong><span className="hm-card-meta"><i/> Role criteria mapped</span></div>
+            <div className="hm-float-card hm-float-right"><span className="hm-card-kicker">HIRING STAGE</span><strong>Interview plan</strong><span className="hm-card-meta">Human-led review ↗</span></div>
+            <div className="hm-hero-index">01 <i/> 08</div>
+          </div>
+          <div className="hm-scroll-note"><span>SCROLL TO EXPLORE</span><i/></div>
+        </section>
+
+        <section id="platform" className="hm-section hm-intro">
+          <div className="hm-section-top"><span>02 / THE PLATFORM</span><span>ONE CLEAR HIRING JOURNEY</span></div>
+          <div className="hm-intro-layout">
+            <h2 className="hm-display hm-reveal">ONE PLATFORM.<br/><span>FOR SMARTER</span><br/>HIRING.</h2>
+            <div className="hm-intro-side hm-reveal"><p className="hm-lead">Bring candidate profiles, role criteria and interview planning into one considered workspace.</p><p className="hm-copy">HireMind helps teams see the evidence behind a match, keep candidates informed and coordinate a consistent hiring process. People stay in charge of every decision.</p><Link href="/register" className="hm-arrow-link">Explore the platform <span>↗</span></Link></div>
+          </div>
+          <div className="hm-role-strip hm-reveal"><span>BUILT FOR</span><span>CANDIDATES</span><i/><span>RECRUITERS</span><i/><span>ADMINISTRATORS</span></div>
+        </section>
+
+        <section id="signals" className="hm-stats-section">
+          <div className="hm-section hm-stats-inner">
+            <div className="hm-section-top"><span>03 / LIVE PLATFORM VIEW</span><span className="hm-demo-label">ILLUSTRATIVE DEMO DATA</span></div>
+            <div className="hm-stats-heading hm-reveal"><h2 className="hm-display">A CLEARER VIEW<br/><span>OF EVERY SIGNAL.</span></h2><p>Sample values show how platform summaries can be presented. They are not live performance claims.</p></div>
+            <div className="hm-metric-grid">
+              {metrics.map((metric, index) => <article className="hm-metric hm-reveal" key={metric.label} style={{ "--metric-delay": `${index * 90}ms` }}><span className="hm-metric-number"><Counter value={metric.value} suffix={metric.suffix}/></span><span className="hm-metric-label">{metric.label}</span><span className="hm-metric-note">{metric.note}</span><span className="hm-metric-spark" aria-hidden="true"/></article>)}
+            </div>
+          </div>
+        </section>
+
+        <section id="intelligence" className="hm-section hm-intelligence">
+          <div className="hm-section-top"><span>04 / RECRUITMENT INTELLIGENCE</span><span>ROLE-RELATED EVIDENCE, MADE CLEAR</span></div>
+          <div className="hm-intel-heading hm-reveal"><p className="hm-eyebrow">FROM RESUME TO CONVERSATION</p><h2 className="hm-display">MAKE THE<br/><span>SIGNAL VISIBLE.</span></h2><p>Organize relevant information. Keep the person reviewing it responsible for what happens next.</p></div>
+          <div className="hm-workflow-list">
+            {workflow.map((item) => <article className="hm-workflow-item hm-reveal" key={item.number}><span className="hm-workflow-number">{item.number}</span><h3>{item.title}</h3><p>{item.text}</p><span className="hm-workflow-arrow">↗</span></article>)}
+          </div>
+          <p className="hm-fairness-note"><span>✳</span> AI-supported evidence is a review aid. HireMind does not make hiring decisions.</p>
+        </section>
+
+        <section id="workflows" className="hm-section hm-signal-section">
+          <div className="hm-section-top"><span>05 / A MORE CONSIDERED PROCESS</span><span>SET CRITERIA / REVIEW / CONNECT</span></div>
+          <div className="hm-signal-layout">
+            <div className="hm-signal-copy hm-reveal"><p className="hm-eyebrow">BETTER CONTEXT FOR EVERY CONVERSATION</p><h2 className="hm-display">TALENT IS<br/>MORE THAN<br/><em>A NUMBER.</em></h2><p className="hm-copy">A match signal should point back to the role criteria and the evidence that supports it. Recruiters can review context, verify gaps and bring consistent questions to the interview.</p><Link href="/ai-agent" className="hm-arrow-link">Open recruiter agent <span>↗</span></Link></div>
+            <div className="hm-signal-cards">
+              {[["01", "ROLE CRITERIA", "Clear skills and expectations, visible before review."], ["02", "SOURCE EVIDENCE", "Resume excerpts show where a skill signal came from."], ["03", "HUMAN REVIEW", "Interviewers decide what the evidence means." ]].map(([number, title, text]) => <article className="hm-signal-card hm-reveal" key={number}><span>{number} / {title}</span><div className="hm-signal-line"/><p>{text}</p><span className="hm-signal-glyph" aria-hidden="true">✳</span></article>)}
+            </div>
+          </div>
+        </section>
+
+        <section id="overview" className="hm-overview-section">
+          <div className="hm-section hm-overview">
+            <div className="hm-section-top"><span>06 / PLATFORM OVERVIEW</span><span className="hm-demo-label">SAMPLE UI / NOT LIVE DATA</span></div>
+            <div className="hm-overview-head hm-reveal"><div><p className="hm-eyebrow">ONE CONNECTED WORKSPACE</p><h2 className="hm-display">KEEP THE<br/><span>PROCESS MOVING.</span></h2></div><p>Candidate profiles, job management, applications and interview details live in one place. Sign in to use the actual workspace.</p></div>
+            <PlatformPreview />
+            <div className="hm-module-links hm-reveal"><Link href="/find-jobs"><span>01</span> Candidate portal <b>↗</b></Link><Link href="/jobs"><span>02</span> Role management <b>↗</b></Link><Link href="/applications"><span>03</span> Application pipeline <b>↗</b></Link><Link href="/interviews"><span>04</span> Interview coordination <b>↗</b></Link></div>
+          </div>
+        </section>
+
+        <section className="hm-section hm-performance">
+          <div className="hm-section-top"><span>07 / PERFORMANCE SNAPSHOT</span><span>ILLUSTRATIVE DEMO DATA</span></div>
+          <div className="hm-performance-grid">
+            <div className="hm-performance-copy hm-reveal"><p className="hm-eyebrow">A PRACTICAL VIEW OF THE WORK</p><h2 className="hm-display">SEE THE<br/><span>WHOLE JOURNEY.</span></h2><p>Use the dashboard to follow roles and application stages. The figures at right are sample values for the design preview, not measured product results.</p></div>
+            <div className="hm-stage-card hm-reveal"><div className="hm-stage-head"><span>APPLICATION STAGES</span><span>DEMO</span></div>{pipeline.map(([label, value, color], index) => <div className="hm-stage-row" key={label}><span className="hm-stage-name"><i className={color}/>{label}</span><div className="hm-stage-meter"><i style={{ width: `${Math.max(15, 80 - index * 17)}%` }}/></div><b>{value}</b></div>)}<p>Sample records only · no live hiring decisions</p></div>
+          </div>
+        </section>
+
+        <section className="hm-final-cta">
+          <div className="hm-final-glow" aria-hidden="true"/><div className="hm-final-ring hm-ring-one" aria-hidden="true"/><div className="hm-final-ring hm-ring-two" aria-hidden="true"/>
+          <div className="hm-final-content hm-reveal"><span className="hm-eyebrow">08 / PEOPLE FIRST RECRUITMENT</span><div className="hm-final-symbol">✳</div><h2 className="hm-display">BUILD YOUR<br/><em>FUTURE TEAM.</em></h2><p>Give people better context to find the right next step.</p><Link href="/register" className="hm-button">Open HireMind AI <span>↗</span></Link></div>
+          <div className="hm-final-foot"><Link href="/" className="hm-logo"><span className="hm-logo-glyph">H</span><span>HIREMIND<small>INTELLIGENT RECRUITMENT</small></span></Link><span>PEOPLE FIRST / HUMAN REVIEW ALWAYS</span><Link href="/login">Already have an account? Sign in ↗</Link></div>
+        </section>
+      </main>
+    </>
+  );
+}

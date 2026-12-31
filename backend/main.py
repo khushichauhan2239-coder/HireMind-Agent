@@ -59,6 +59,24 @@ def health_ready():
 
 
 
+# ---------- CORS ----------
+
+allowed_origins = {
+    origin.strip()
+    for origin in os.getenv(
+        "CORS_ALLOWED_ORIGINS",
+        "http://localhost:3000,http://127.0.0.1:3000",
+    ).split(",")
+    if origin.strip()
+}
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=sorted(allowed_origins),
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 
@@ -156,6 +174,7 @@ def session_cookie_options():
     return {
         "httponly": True,
         "secure": os.getenv("SESSION_COOKIE_SECURE", "true").lower() == "true",
+        "samesite": os.getenv("SESSION_COOKIE_SAMESITE", "lax"),
         "max_age": SESSION_DAYS * 24 * 60 * 60,
         "path": "/",
     }
@@ -168,7 +187,7 @@ async def authenticate_requests(request: Request, call_next):
     public_paths = {
         "/", "/login", "/register", "/candidate/register",
         "/health/live", "/health/ready", "/openapi.json",
-        "/docs", "/docs/oauth2-redirect", "/redoc","/cors-test",
+        "/docs", "/docs/oauth2-redirect", "/redoc",
     }
     if method == "OPTIONS" or path in public_paths or (path == "/jobs" and method == "GET"):
         return await call_next(request)
@@ -1568,22 +1587,3 @@ def root():
     return {
         "message": "HireMind AI backend is running"
     }
-
-
-# ---------- CORS (keep this AFTER the custom HTTP middleware) ----------
-@app.get("/cors-test")
-def cors_test():
-    return {"message": "CORS is working"}
-
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[
-        "http://localhost:3000",
-        "http://127.0.0.1:3000",
-        "https://hiremind-ai-ten.vercel.app",
-    ],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)

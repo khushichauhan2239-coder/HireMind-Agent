@@ -1,4 +1,4 @@
-import { apiFetch } from "../lib/api";
+import { API_BASE, apiFetch } from "../lib/api";
 import { useEffect, useState } from "react";
 import AdminLayout from "../components/AdminLayout";
 
@@ -178,7 +178,7 @@ export default function Settings() {
               </strong>
 
               <span>
-                {API}
+                {API_BASE || "API URL not configured"}
               </span>
 
             </div>

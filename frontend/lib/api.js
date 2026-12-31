@@ -1,5 +1,5 @@
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL;
+export const API_BASE = process.env.NEXT_PUBLIC_API_URL;
 
 if (!API_BASE && process.env.NODE_ENV === "production") {
   throw new Error("NEXT_PUBLIC_API_URL is not configured.");
@@ -15,7 +15,6 @@ export function apiUrl(path) {
   return `${API_BASE.replace(/\/+$/, "")}${path.startsWith("/") ? "" : "/"}${path}`;
 }
 
-
 export function apiFetch(path, options = {}) {
   return fetch(apiUrl(path), {
     ...options,
@@ -25,7 +24,6 @@ export function apiFetch(path, options = {}) {
     },
   });
 }
-
 
 export async function apiJson(path, options = {}) {
   const response = await apiFetch(path, options);
