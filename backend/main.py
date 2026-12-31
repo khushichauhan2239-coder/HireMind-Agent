@@ -59,28 +59,6 @@ def health_ready():
 
 
 
-<<<<<<< HEAD
-
-=======
-# ---------- CORS ----------
-
-allowed_origins = {
-    origin.strip()
-    for origin in os.getenv(
-        "CORS_ALLOWED_ORIGINS",
-        "http://localhost:3000,http://127.0.0.1:3000",
-    ).split(",")
-    if origin.strip()
-}
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=sorted(allowed_origins),
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
->>>>>>> 15b86fe (Updated website code)
 
 
 
@@ -178,11 +156,6 @@ def session_cookie_options():
     return {
         "httponly": True,
         "secure": os.getenv("SESSION_COOKIE_SECURE", "true").lower() == "true",
-<<<<<<< HEAD
-        "samesite": os.getenv("SESSION_COOKIE_SAMESITE", "none"),
-=======
-        "samesite": os.getenv("SESSION_COOKIE_SAMESITE", "lax"),
->>>>>>> 15b86fe (Updated website code)
         "max_age": SESSION_DAYS * 24 * 60 * 60,
         "path": "/",
     }
